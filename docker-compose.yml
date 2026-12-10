@@ -1,0 +1,15 @@
+services:
+  bsdk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bsdk-tor-browser
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:6080:6080"
+    cap_add:
+      - NET_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
